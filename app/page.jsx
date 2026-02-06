@@ -8,7 +8,7 @@ export default function Home() {
   const [typedText, setTypedText] = useState("");
   const [noPos, setNoPos] = useState({ x: 0, y: 0 });
 
-  const message = "Will you be my bae? 💍❤️";
+  const message = "Will you be my Val Fave? ❤️🌹";
 
   /* ---------------- TYPEWRITER ---------------- */
   useEffect(() => {
@@ -46,11 +46,10 @@ export default function Home() {
     return (
       <main className="romantic-bg flex flex-col items-center justify-center text-center px-4 relative overflow-hidden">
         <h1 className="text-4xl md:text-6xl font-bold text-pink-600 animate-bounce">
-          I LOVE YOUUU 💍❤️
+          I LOVE YOUUU ❤️😘
         </h1>
 
-        {/* 🔥 PUT YOUR GIF HERE */}
-        {/* place your gif inside public folder e.g. public/ring.gif */}
+        {/*Gif*/}
         <img
           src="/hug.gif"
           alt="celebration"
