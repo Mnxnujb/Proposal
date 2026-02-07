@@ -1,47 +1,31 @@
-/* Animated romantic gradient background */
-.romantic-bg {
-    min-height: 100vh;
-    background: linear-gradient(
-        -45deg,
-        #d59fd0,
-        #b67495,
-        #d44c99,
-        #e15d9d
-);
+    /* Animated romantic gradient */
+    .romantic-bg {
+    background: linear-gradient(-45deg, #ffe4e6, #d853ac, #f85fb5, #d12bb8);
     background-size: 400% 400%;
     animation: gradientMove 10s ease infinite;
-}
+    }
 
-@keyframes gradientMove {
+    @keyframes gradientMove {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
-}
+    }
 
-/* floating hearts */
-.heart {
+    /* GIF styling */
+    .proposal-gif {
+        
+    }
+
+    /* floating hearts */
+    .heart {
     position: absolute;
-    font-size: 22px;
+    bottom: 0;
     animation: floatUp 6s linear infinite;
-    opacity: 0.6;
-}
+    opacity: 0.7;
+    font-size: 22px;
+    }
 
-@keyframes floatUp {
-    from {
-        transform: translateY(0);
-        opacity: 0.7;
-}
-    to {
-        transform: translateY(-100vh);
-        opacity: 0;
-}
-}
-
-/* GIF styling */
-.proposal-gif {
-    width: 220px;
-    max-width: 80%;
-    margin-top: 20px;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-}
+    @keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-100vh); opacity: 0; }
+    }

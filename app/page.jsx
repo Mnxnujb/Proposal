@@ -1,92 +1,57 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import confetti from "canvas-confetti";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
-export default function Home() {
-  const [accepted, setAccepted] = useState(false);
-  const [typedText, setTypedText] = useState("");
-  const [noPos, setNoPos] = useState({ x: 0, y: 0 });
+export default function ReasonsPage() {
+  const router = useRouter();
 
-  const message = "Will you be my Val Fave? ❤️🌹";
+  const reasons = [
+    "You make me laugh even on my worst days",
+    "Your kindness inspires me",
+    "With you, I feel safe and loved",
+    "You support my dreams more than anyone else",
+    "And life is better with you....",
+  ];
 
-  /* ---------------- TYPEWRITER ---------------- */
-  useEffect(() => {
-    let i = 0;
+  const [index, setIndex] = useState(0);
+  const [fading, setFading] = useState(false);
 
-    const typing = setInterval(() => {
-      setTypedText(message.slice(0, i));
-      i++;
-      if (i > message.length) clearInterval(typing);
-    }, 70);
+  function nextReason() {
+    setFading(true);
 
-    return () => clearInterval(typing);
-  }, []);
-
-  /* ---------------- CONFETTI ---------------- */
-  function celebrate() {
-    setAccepted(true);
-
-    confetti({
-      particleCount: 300,
-      spread: 180,
-      origin: { y: 0.6 },
-    });
+    setTimeout(() => {
+      if (index < reasons.length - 1) {
+        setIndex(index + 1);
+        setFading(false);
+      } else {
+        router.push("/proposal");
+      }
+    }, 600);
   }
 
-  /* ---------------- MOVE NO BUTTON ---------------- */
-  function moveNo() {
-    const x = Math.random() * 250 - 125;
-    const y = Math.random() * 250 - 125;
-    setNoPos({ x, y });
-  }
-
-  /* ---------------- YES SCREEN ---------------- */
-  if (accepted) {
-    return (
-      <main className="romantic-bg flex flex-col items-center justify-center text-center px-4 relative overflow-hidden">
-        <h1 className="text-4xl md:text-6xl font-bold text-pink-600 animate-bounce">
-          I LOVE YOUUU ❤️😘
-        </h1>
-
-        {/*Gif*/}
-        <img
-          src="/hug.gif"
-          alt="celebration"
-          className="proposal-gif"
-        />
-
-        <p className="mt-4 text-lg text-gray-700">
-          Best day ever 🎉
-        </p>
-      </main>
-    );
-  }
-
-  /* ---------------- MAIN PAGE ---------------- */
   return (
-    <main className="romantic-bg flex flex-col items-center justify-center text-center px-4 relative overflow-hidden">
-      <h1 className="text-2xl md:text-4xl font-bold mb-12 min-h-[60px]">
-        {typedText}
+    <main className="reasons-container text-center px-6">
+      <h1 className="text-3xl md:text-fuchsia-800 px-15 font-bold mb-10">
+        Reasons I want to be with you...
       </h1>
-
-      <div className="flex gap-8 relative">
-        <button
-          onClick={celebrate}
-          className="bg-green-500 text-white px-8 py-3 rounded-xl text-lg hover:scale-110 transition"
-        >
-          Yes 💝
-        </button>
-
-        <button
-          onMouseEnter={moveNo}
-          onTouchStart={moveNo}
-          style={{ transform: `translate(${noPos.x}px, ${noPos.y}px)` }}
-          className="bg-red-500 text-white px-8 py-3 rounded-xl text-lg absolute transition"
-        >
-          No 🤬
-        </button>
+      <div className="reasons-container">
+        <p
+        className={`text-xl md:text-2xl min-h-[100px] ${
+          fading ? "fade-out" : "reason-text"
+        }`}
+      >
+        {reasons[index]}
+      </p>
       </div>
+
+
+      <button
+        onClick={nextReason}
+        className="mt-10 bg-pink-500 text-white px-8 py-3 rounded-xl text-lg hover:scale-105 transition"
+      >
+        {index < reasons.length - 1 ? "Next ❤️" : "One last thing 💍"}
+      </button>
     </main>
   );
 }
